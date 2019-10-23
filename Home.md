@@ -2,6 +2,21 @@
 - This is my first demo to enrich myself!
 - In this demo, I am trying to use the technologies I have learned to build a note system, in which we can quickly write down note, and to write down some upcoming tasks. And it can also remind you to do the tasks on todo lists.
 
+## UITabBar
+#### image大小
+尝试用imageInsets的方法，还是没办法改变图片大小，于是在网上找到了这种方法，done.
+
+```
+- (UIImage *)reSizeImage:(UIImage *)image toSize:(CGSize)reSize
+{
+    UIGraphicsBeginImageContext(CGSizeMake(reSize.width, reSize.height));
+    [image drawInRect:CGRectMake(0, 0, reSize.width, reSize.height)];
+    UIImage *reSizeImage = UIGraphicsGetImageFromCurrentImageContext();
+    UIGraphicsEndImageContext();
+    return reSizeImage;
+}
+```
+
 ## UIAlertViewController
 
 ```
