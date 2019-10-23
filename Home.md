@@ -19,7 +19,10 @@ We cannot redefine the tabBar directly, so use KVO mechanism.
     [self setValue:[[MSCustomTabBar alloc] init] forKey:@"tabBar"];
 ```
 
-## Pod
+## Lottie
+目前的Lottie只支持swift，需要用前面OC的历史版本。
+可以用Pod安装Lottie
+
 ## Masonry
 ## Notification
 ## icon
