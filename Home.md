@@ -5,11 +5,18 @@
 ## UIAlertViewController
 
 ```
-// get tabBarcontroller in UITabBar object.
-id delegate = [UIApplication sharedApplication].delegate; 
-UITabBarController *tabBarController = [delegate tabBarController];
+    // get tabBarcontroller in UITabBar object.
+    id delegate = [UIApplication sharedApplication].delegate; 
+    UITabBarController *tabBarController = [delegate tabBarController];
 
-[tabBarController.selectedViewController presentViewController:alertController animated:YES completion:nil];
+    [tabBarController.selectedViewController presentViewController:alertController animated:YES completion:nil];
+```
+## KVO
+We cannot redefine the tabBar directly, so use KVO mechanism.
+
+```
+    // 利用KVO来使用自定义的tabBar
+    [self setValue:[[MSCustomTabBar alloc] init] forKey:@"tabBar"];
 ```
 
 ## Pod
