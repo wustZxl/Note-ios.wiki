@@ -2,8 +2,7 @@
 - This is my first demo to enrich myself!
 - In this demo, I am trying to use the technologies I have learned to build a note system, in which we can quickly write down note, and to write down some upcoming tasks. And it can also remind you to do the tasks on todo lists.
 
-## @property 属性
-[iOS_property属性常用关键字](https://www.jianshu.com/p/c2d51763d164)   
+## @property 属性  
 [iOS@property属性相关总结](https://juejin.im/post/5cb585a76fb9a068726e19d1)   
 `@property = ivar(实例变量) + getter + setter`   
 #### 常用的特性关键字：
