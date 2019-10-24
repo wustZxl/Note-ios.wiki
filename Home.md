@@ -5,12 +5,12 @@
 ## @property 属性
 [iOS_property属性常用关键字](https://www.jianshu.com/p/c2d51763d164)
 [iOS@property属性相关总结](https://juejin.im/post/5cb585a76fb9a068726e19d1)
-- @property = ivar(实例变量) + getter + setter
-- 常用的特性关键字：
-    - 原子性（多线程管理）：`nonatomic` / `atomic`
-    - 存取方法： `readonly` / `readwrite`
-    - 内存管理： `retain` / `copy` / `assign`
-    - 强弱引用： `strong` / `weak` 
+`@property = ivar(实例变量) + getter + setter`
+#### 常用的特性关键字：
+##### 原子性（多线程管理）：`nonatomic` / `atomic`
+##### 存取方法： `readonly` / `readwrite`
+##### 内存管理： `retain` / `copy` / `assign`
+##### 强弱引用： `strong` / `weak` 
 
 ## UITabBar
 #### image大小
