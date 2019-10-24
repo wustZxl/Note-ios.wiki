@@ -8,9 +8,9 @@
 - @property = ivar(实例变量) + getter + setter
 - 常用的特性关键字：
     - 原子性（多线程管理）：`nonatomic` / `atomic`
-    - 存取方法： `readonly` / readwrite
-    - 内存管理： retain / copy / assign
-    - 强弱引用： strong / weak 
+    - 存取方法： `readonly` / `readwrite`
+    - 内存管理： `retain` / `copy` / `assign`
+    - 强弱引用： `strong` / `weak` 
 
 ## UITabBar
 #### image大小
