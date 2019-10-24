@@ -2,6 +2,14 @@
 - This is my first demo to enrich myself!
 - In this demo, I am trying to use the technologies I have learned to build a note system, in which we can quickly write down note, and to write down some upcoming tasks. And it can also remind you to do the tasks on todo lists.
 
+## @property 属性
+[iOS_property属性常用关键字](https://www.jianshu.com/p/c2d51763d164)
+- @property = ivar(实例变量) + getter + setter
+- 常用的特性关键字，分为原子性，存取方法，内存管理：
+    - 原子性：nonatomic/ atomic
+    - 存取方法：readonly/ readwrite
+    - 内存管理： retain/ copy / strong / weak / assign
+
 ## UITabBar
 #### image大小
 尝试用imageInsets的方法，还是没办法改变图片大小，于是在网上找到了这种方法，done.
