@@ -48,5 +48,11 @@ We cannot redefine the tabBar directly, so use KVO mechanism.
 可以用Pod安装Lottie
 
 ## Masonry
+1. [iOS自动布局——Masonry详解](https://juejin.im/post/5bd7d1cbe51d454372525f2f)  
+2. [Masonry详细使用](https://juejin.im/post/5ac34f9351882555867f9f12)
+3. [Masonry源码](https://github.com/SnapKit/Masonry)
+
+Masonry安装参考文献1,基本使用参考文献1和2，
+
 ## Notification
 ## icon
