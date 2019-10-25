@@ -1,3 +1,12 @@
+### @property 属性  
+[iOS@property属性相关总结](https://juejin.im/post/5cb585a76fb9a068726e19d1)   
+`@property = ivar(实例变量) + getter + setter`   
+#### 常用的特性关键字：
+##### 原子性（多线程管理）：`nonatomic` / `atomic`
+##### 存取方法： `readonly` / `readwrite`
+##### 内存管理： `retain` / `copy` / `assign`
+##### 强弱引用： `strong` / `weak` 
+
 ### self和下滑线区别 
 self方法实际上是用了get和set方法间接调用，下划线是直接对变量操作。
 - 使用self会使引用计数+1， _XXX不会使引用计数+1
