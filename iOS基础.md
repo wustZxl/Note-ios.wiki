@@ -55,9 +55,9 @@ self方法实际上是用了get和set方法间接调用，下划线是直接对�
 
    ``` 
    [self.navigationController pushViewController:controller animated:YES];
-		上层的ViewController会调用viewdidload.
-		 [self.navigationController popViewControllerAnimated:YES];
-		上层的ViewController会调用dealloc
+   // 上层的ViewController会调用viewdidload.	 
+   [self.navigationController popViewControllerAnimated:YES];
+   // 上层的ViewController会调用dealloc
    ```
 
 * A->B->C, 返回
