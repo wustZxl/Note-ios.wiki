@@ -21,3 +21,48 @@ self方法实际上是用了get和set方法间接调用，下划线是直接对�
 - weakself：不增加self的引用计数，并且还可以使用它，所以它能防止循环引用（该释放就释放）
 - strongself：在定义的区域内保证指向的内容不被释放，所以他用在确保代码执行的时候。（防止self变成nil，延迟self的生命）
 - “引用循环”是指双向的强引用，那些单向的强引用
+
+### UIScrollView代理: 
+- scrollViewDidEndDragging 手指停止拖动到时候开始执行
+- scrollViewDidEndDecelerating 手指离开屏幕后scrollview还会继续滚动一段时间直到停止后才会执行。
+
+### tableView几种刷新机制
+- self.tableview reloadData]; 刷新整个UITableView
+- 局部刷新：
+    - 注册notification的时候要注意是否需要在多个地方注册；
+
+### 类型使用
+- NSMutableAttributedString 给String添加 font, color等属性
+- 与NSRange结合使用可以让一个string有不同的属性 
+    - NSRange r1 = NSRangeFromString(str);
+    - NSRange r2 = [str rangeOfString:str];
+
+### push和present的区别
+* 基本区别
+    * pushVC是导航控制器入栈的方式切换页面， 与popVC对应。
+    * presentVC是模态切换的方式切换页面，与dismissVC对应。
+* 对生命周期的影响
+   - present
+  ```  
+   [self presentModalViewController:controller animated:YES];
+		// self 不会调用dealloc自我销毁。
+		// self.set 只会再第一次出现时调用ViewDidLoad加载，之后再执行该函数时只会调用：(void)viewWillAppear:(BOOL)animated;
+   [self dismissModalViewControllerAnimated:YES];
+		// self 会调用dealloc
+		// self之下的一个Controller会调用(void)viewWillAppear:(BOOL)animated;
+   ```
+    - push
+
+   ``` 
+   [self.navigationController pushViewController:controller animated:YES];
+		上层的ViewController会调用viewdidload.
+		 [self.navigationController popViewControllerAnimated:YES];
+		上层的ViewController会调用dealloc
+   ```
+
+* A->B->C, 返回
+    * present方法：present只能逐级返回，如果要返回到隔层的VC, 可以通过notification来通知返回。
+    * push返回方法pop：
+        * 直接返回上一层： [self.navigationController popViewControllerAnimated:YES];
+        * 返回到某一层（指定）：[self.navigationController popToViewController:vcHome animated:YES];
+        * 返回到根控制器： [self.navigationController popToRootViewControllerAnimated:YES]; 
