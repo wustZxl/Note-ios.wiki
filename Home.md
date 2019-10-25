@@ -48,8 +48,9 @@ Masonry安装参考文献1,基本使用参考文献1和2，
 ## UIColor
 [iOS 常用RGB十六进制颜色设置的宏定义、方法](https://www.jianshu.com/p/5921a20ae908)
 
-## 用源码制作库文件
-    * product -> scheme -> edit scheme  分别换成debug和release版本在真机和模拟器上build一下，会生成四个文件：Debug-iphoneos， Debug-iphonesimulator，Release-iphoneos， Release-iphonesimulator
+## 手动添加第三方framework包
+* 用源码制作库文件
+    product -> scheme -> edit scheme  分别换成debug和release版本在真机和模拟器上build一下，会生成四个文件：Debug-iphoneos， Debug-iphonesimulator，Release-iphoneos， Release-iphonesimulator
 * 将库文件引入到项目中
     * 在project(或者对应的Target)里，Build Settings -> Search Paths -> Framework Search Paths 四个选项都要添加对应的paths
     * 在Targrt里，Build Phases -> Link Binary With Libraries & Embed Frameworks 加入相应包
