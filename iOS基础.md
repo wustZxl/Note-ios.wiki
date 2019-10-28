@@ -26,10 +26,21 @@ self方法实际上是用了get和set方法间接调用，下划线是直接对�
 - scrollViewDidEndDragging 手指停止拖动到时候开始执行
 - scrollViewDidEndDecelerating 手指离开屏幕后scrollview还会继续滚动一段时间直到停止后才会执行。
 
-### tableView几种刷新机制
+### tableView
+##### 几种刷新机制
 - self.tableview reloadData]; 刷新整个UITableView
 - 局部刷新：
     - 注册notification的时候要注意是否需要在多个地方注册；
+    - 
+
+##### tableViewCell左滑事件
+```
+- (UISwipeActionsConfiguration *)tableView:(UITableView *)tableView trailingSwipeActionsConfigurationForRowAtIndexPath:(NSIndexPath *)indexPath;
+```
+cell尾部滑动事件
+
+- 在action里面```[self.tableView setEditing:NO animated:YES];``` 即左滑删除时退出编辑模式
+- 返回的action数组 ```actionsConfiguration.performsFirstActionWithFullSwipe = NO;``` 使其不支持滑动到顶部自动删除改行。
 
 ### 类型使用
 - NSMutableAttributedString 给String添加 font, color等属性
