@@ -48,6 +48,14 @@ cell尾部滑动事件
     - NSRange r1 = NSRangeFromString(str);
     - NSRange r2 = [str rangeOfString:str];
 
+### NS_OPTIONS 与 NS_ENUM
+参考[详解枚举NS_OPTIONS与NS_ENUM的区别与格式](https://www.jianshu.com/p/30f76a950604)
+- 枚举命名尽量用系统的风格，比如枚举名为UIViewAutoresizing，具体的值为UIViewAutoresizingNone。简单来讲就是（枚举名+状态）
+- 如果要实现一个变量保存多个枚举值，则用NS_OPTIONS
+- 用NS_ENUM和NS_OPTIONS宏来定义枚举类型，并指明其底层数据类型。这样做可以确保枚举是用开发者所选的底层数据类型实现出来的，而不会采用编译器所选的类型。
+- 在处理枚举类型的switch语句中不要实现default分支，这样的话，加入新的枚举值后，编译器就会提示开发者：switch语句并未处理所有枚举，便于避免漏掉加入的枚举逻辑
+- 预留一个枚举值，用于扩展或者用于表示没有的情况。
+
 ### push和present的区别
 * 基本区别
     * pushVC是导航控制器入栈的方式切换页面， 与popVC对应。
