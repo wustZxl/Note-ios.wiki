@@ -102,7 +102,7 @@ void objc_removeAssociatedObjects(id object);
 ```
 objc_AssociationPolicy对应的属性修饰符：
 | objc_AssociationPolicy  | modifier |
-| ----------------------  | -------- |
+| :------------------------------:  | :-----: |
 | OBJC_ASSOCIATION_ASSIGN | assign |
 | OBJC_ASSOCIATION_RETAIN_NONATOMIC | nonatomic, strong|
 | OBJC_ASSOCIATION_COPY_NONATOMIC| nonatomic, copy|
