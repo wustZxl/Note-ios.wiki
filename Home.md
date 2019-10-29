@@ -3,6 +3,9 @@
 - In this demo, I am trying to use the technologies I have learned to build a note system, in which we can quickly write down note, and to write down some upcoming tasks. And it can also remind you to do the tasks on todo lists.
 
 ## iOS 13 SceneDelegate
+xcode11 生命周期发生变化
+参考[Xcode11新变化：SceneDelegate](https://juejin.im/post/5d8b3ebc518825092202f4ab)   
+
 设置根控制器，由``` - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions ```换到了SceneDelegate的 ``` willConnectToSession``` 中
 ```
 - (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)connectionOptions {
