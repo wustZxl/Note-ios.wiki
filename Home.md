@@ -2,6 +2,20 @@
 - This is my first demo to enrich myself!
 - In this demo, I am trying to use the technologies I have learned to build a note system, in which we can quickly write down note, and to write down some upcoming tasks. And it can also remind you to do the tasks on todo lists.
 
+## iOS 13 SceneDelegate
+设置根控制器，由``` - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions ```换到了SceneDelegate的 ``` willConnectToSession``` 中
+```
+- (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)connectionOptions {
+    ViewController *vc = [[ViewController alloc]init];
+    UIWindowScene *windowScene = (UIWindowScene *)scene;
+    self.window = [[UIWindow alloc]initWithWindowScene:windowScene];
+    self.window.frame = windowScene.coordinateSpace.bounds;
+    [self.window setRootViewController:vc];
+    [self.window setBackgroundColor:[UIColor whiteColor]];
+    [self.window makeKeyWindow];
+}
+```
+
 ## UITabBar
 #### image大小
 尝试用imageInsets的方法，还是没办法改变图片大小，于是在网上找到了这种方法，done.
