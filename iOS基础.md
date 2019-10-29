@@ -16,18 +16,6 @@ self方法实际上是用了get和set方法间接调用，下划线是直接对�
     - 且block中，下划线的方式会出现无法释放当前对象的情况，
     - 尽量用弱引用的方式，weakself.XXX 可以防止block里对self的循环引用
 
-### Associated Objects
-[Associated Objects 的实现原理](https://blog.leichunfeng.com/blog/2015/06/26/objective-c-associated-objects-implementation-principle/)
-
-```
-// 给对象添加关联对象，传入nil可以移除已有的关联对象
-void objc_setAssociatedObject(id object, const void *key, id value, objc_AssociationPolicy policy);
-// 用于获取关联对象
-id objc_getAssociatedObject(id object, const void *key);
-// 用于移除一个对象的所有关联对象
-void objc_removeAssociatedObjects(id object);
-```
-
 ### block嵌套引起的循环引用
 #### 基础
 - weakself：不增加self的引用计数，并且还可以使用它，所以它能防止循环引用（该释放就释放）
@@ -98,6 +86,9 @@ cell尾部滑动事件
         * 返回到某一层（指定）：[self.navigationController popToViewController:vcHome animated:YES];
         * 返回到根控制器： [self.navigationController popToRootViewControllerAnimated:YES]; 
 
+### Category 分类
+
+
 ### Associated Objects 关联对象
 [Associated Objects 的实现原理](https://blog.leichunfeng.com/blog/2015/06/26/objective-c-associated-objects-implementation-principle/)
 给我的感觉有点类似Category，对类的属性进行扩展，弥补了Category只能对方法进行扩展的缺陷。
@@ -109,3 +100,11 @@ id objc_getAssociatedObject(id object, const void *key);
 // 用于移除一个对象的所有关联对象
 void objc_removeAssociatedObjects(id object);
 ```
+objc_AssociationPolicy对应的属性修饰符：
+| objc_AssociationPolicy  | modifier |
+| ----------------------  | -------- |
+| OBJC_ASSOCIATION_ASSIGN | assign |
+| OBJC_ASSOCIATION_RETAIN_NONATOMIC | nonatomic, strong|
+| OBJC_ASSOCIATION_COPY_NONATOMIC| nonatomic, copy|
+| OBJC_ASSOCIATION_RETAIN| atomic, strong|
+| OBJC_ASSOCIATION_COPY| atomic, copy|
