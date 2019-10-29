@@ -1,3 +1,26 @@
+### 成员变量和属性
+[iOS成员变量和成员属性的区别](https://www.jianshu.com/p/55f781f8c915)
+##### 声明方式
+属性@property会自动创建一个以下划线开通的实例变量，并且会自动生成setter/getter函数；
+##### 声明位置
+[看看位置](https://www.jianshu.com/p/69bb6bdb4066)
+都可以在.h和.m文件中声明，访问权限会发生改变
+- 在.h中声明的属性，可以被子类或外部访问，在.m中声明的属性，外部（含子类）不可访问。
+- 在.m中声明的成员变量，外部（含子类）不可访问，在.h中声明的成员变量，访问权限如下：
+
+| objc_AssociationPolicy  | modifier |
+| :------------------------------:  | :-----: |
+| @public | 都可访问 |
+| @protected | 只有子类可以访问，外部不可访问 |
+| @private | 外部（含子类）不可访问 |
+| @packeage | 同一个package下都可访问 |
+
+##### 作用域和访问方式
+属性用```.属性名```的方式获取，成员变量用```->变量名```的方式获取
+
+#### 其他
+Category可以添加属性，不能添加成员变量，但是添加的属性不会自动生成getter/setter函数
+
 ### @property 属性  
 [iOS@property属性相关总结](https://juejin.im/post/5cb585a76fb9a068726e19d1)   
 `@property = ivar(实例变量) + getter + setter`   
@@ -88,6 +111,13 @@ cell尾部滑动事件
 
 ### Category 分类
 
+### Extension 扩展
+
+#### Category与Extension
+- extension在编译期决议，它就是类的一部分，但是category则完全不一样，它是在运行期决议的。extension在编译期和头文件里的@interface以及实现文件里的@implement一起形成一个完整的类，它、extension伴随类的产生而产生，亦随之一起消亡。
+- extension一般用来隐藏类的私有信息，你必须有一个类的源码才能为一个类添加extension，所以你无法为系统的类比如NSString添加extension，除非创建子类再添加extension。而category不需要有类的源码，我们可以给系统提供的类添加category。
+- extension可以添加实例变量，而category是无法添加实例变量的（因为在运行期，对象的内存布局已经确定，如果添加实例变量就会破坏类的内部布局，这对编译型语言来说是灾难性的）。
+- extension和category都可以添加属性，但是category的属性不能生成成员变量和getter、setter方法的实现。
 
 ### Associated Objects 关联对象
 [Associated Objects 的实现原理](https://blog.leichunfeng.com/blog/2015/06/26/objective-c-associated-objects-implementation-principle/)
@@ -109,3 +139,7 @@ objc_AssociationPolicy对应的属性修饰符：
 | OBJC_ASSOCIATION_COPY_NONATOMIC| nonatomic, copy|
 | OBJC_ASSOCIATION_RETAIN| atomic, strong|
 | OBJC_ASSOCIATION_COPY| atomic, copy|
+
+### Category 与 Associated Objects 结合使用
+
+
