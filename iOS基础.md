@@ -100,7 +100,8 @@ id objc_getAssociatedObject(id object, const void *key);
 // 用于移除一个对象的所有关联对象
 void objc_removeAssociatedObjects(id object);
 ```
-objc_AssociationPolicy对应的属性修饰符：
+objc_AssociationPolicy对应的属性修饰符：   
+
 | objc_AssociationPolicy  | modifier |
 | :------------------------------:  | :-----: |
 | OBJC_ASSOCIATION_ASSIGN | assign |
