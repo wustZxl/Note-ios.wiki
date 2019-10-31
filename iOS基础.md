@@ -152,6 +152,7 @@ objc_AssociationPolicy对应的属性修饰符：
 [关于delegate 与 protocol 的理解](http://www.voidcn.com/article/p-ugvijfjo-xw.html)
 所以，见过以下两种运用场景，后面看到了再添加：
 - 有A, B, C 三个对象，A是一个ADelegate, B有一个ADelegate的属性(或者成员变量), C有一个B的属性(或者成员变量), 故C中必须实现ADelegate, 需设置代理 ```delegateTest.delegate = self;```, 由B来调用delegate的方法, C来实现delegate的方法。
-- 有A, B, C 三个对象，A是一个delegate, ADelegate, B有一个ADelegate属性(或者成员变量)和一个C的属性(或变量), 在B中实例化C，并将C赋值给B的delegate属性 ```self.delegate = self.C ```, 在C中实现delegate, 由B调用(或者传值给C)
+- 有A, B, C 三个对象，A是一个delegate, ADelegate, B有一个ADelegate属性(或者成员变量)和一个C的属性(或变量), 在B中实例化C，并将C赋值给B的delegate属性 ```self.delegate = self.C ```, 在C中实现delegate, 由B调用(或者传值给C)   
+
 总结：所以delegate的使用，需要有一个类来调用delegate方法，另外一个类实现delegate方法，通过delegate完成两个类之间的交互。
 
