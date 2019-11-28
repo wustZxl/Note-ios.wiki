@@ -19,6 +19,10 @@ xcode11 生命周期发生变化
 }
 ```
 
+如果想沿用iOS13以前的声明周期，在AppDelegate里面设置，则：
+1. 删掉“SceneDelegate.h/m”
+2. 在info.plist中找到Application Scene Manifest，删除整行配置。
+
 ## UITabBar
 #### image大小
 尝试用imageInsets的方法，还是没办法改变图片大小，于是在网上找到了这种方法，done.
