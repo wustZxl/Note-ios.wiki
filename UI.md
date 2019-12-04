@@ -4,4 +4,4 @@
 2. 怎么设置为alpha channel为NO
    打开图片（mac自带预览），file->export, 选png（AppIcon似乎不能用PDF）,将下面的alpha取消勾选.
 3. 只有一张图片，怎么改变大小？
-   直接打开图片->tools->ajust size
+   直接打开图片->tools->adjust size
